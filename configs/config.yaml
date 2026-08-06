@@ -1,0 +1,33 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: 10s
+  write_timeout: 10s
+  idle_timeout: 60s
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "company"
+  password: "company"
+  name: "companies"
+  ssl_mode: "disable"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 30m
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  topic: "company.events"
+  enabled: true
+
+auth:
+  jwt_secret: "change-me-in-production"
+  token_ttl: 24h
+  users:
+    - username: "admin"
+      password: "admin123"
+
+log:
+  level: "info"
